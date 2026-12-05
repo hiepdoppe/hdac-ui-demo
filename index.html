@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDAC Agri Connect — Bản thiết kế giao diện (demo)</title>
+<link rel="icon" href="assets/logo-mark.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #F5F9F6; color: #1B2B3A; font-family: 'Be Vietnam Pro', sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 48px 24px 64px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 32px; }
+  .card { display: flex; flex-direction: column; gap: 10px; background: #fff; border: 1px solid #DCE7E0; border-radius: 20px; padding: 24px; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+  .card:hover { border-color: #1F7A45; box-shadow: 0 8px 24px rgba(14,59,115,.1); }
+  .card:focus-visible { outline: 3px solid #1767A8; outline-offset: 2px; }
+  .tag { align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .auction { background: #E3F1E7; color: #1F6B3C; }
+  .land { background: #E4EEF8; color: #1767A8; }
+  .mobile { background: #FFF4DF; color: #7A4A00; }
+  h1, h2 { font-family: Montserrat, sans-serif; color: #0E3B73; margin: 0; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <img src="assets/logo-mark.png" alt="Logo HDAC" width="72" height="76">
+    <div>
+      <h1 style="font-size:32px">Hồng Đức Agri Connect</h1>
+      <p style="margin:4px 0 0;color:#4A5B6A;font-size:17px">Nền tảng kết nối &amp; phát triển hệ sinh thái nông nghiệp số</p>
+    </div>
+  </div>
+  <p style="margin:24px 0 0;padding:14px 16px;border-radius:14px;background:#FFF4DF;color:#5A3A00;line-height:1.6">
+    <strong>Bản demo thiết kế giao diện.</strong> Tên HTX, giá và lô hàng là dữ liệu mẫu, chưa phải phiên đấu giá thật.
+    Các màn có nhãn “Bấm thử được” cho phép đặt giá, đặt lịch… như web thật.
+  </p>
+
+  <div class="grid">
+    <a class="card" href="Main.html">
+      <span class="tag auction">Trang chủ</span>
+      <h2 style="font-size:20px">01 · Trang chủ</h2>
+      <span style="color:#4A5B6A;line-height:1.6">Giới thiệu 2 phân hệ, phiên đang diễn ra, quy trình thanh toán tạm giữ Escrow.</span>
+    </a>
+    <a class="card" href="Auctions.html">
+      <span class="tag auction">Đấu giá nông sản</span>
+      <h2 style="font-size:20px">02 · Danh sách phiên đấu giá</h2>
+      <span style="color:#4A5B6A;line-height:1.6">Bộ lọc, tab trạng thái, thẻ lô hàng kèm tiền cọc yêu cầu.</span>
+    </a>
+    <a class="card" href="AuctionRoom.html">
+      <span class="tag auction">Đấu giá · Bấm thử được</span>
+      <h2 style="font-size:20px">03 · Phòng đấu giá real-time</h2>
+      <span style="color:#4A5B6A;line-height:1.6">Livestream, đồng hồ đếm ngược, đặt giá, tự gia hạn +2 phút trong 60 giây cuối.</span>
+    </a>
+    <a class="card" href="LandMap.html">
+      <span class="tag land">Thuê đất · Bấm thử được</span>
+      <h2 style="font-size:20px">04 · Tìm đất trên bản đồ</h2>
+      <span style="color:#4A5B6A;line-height:1.6">Vị trí ẩn trong bán kính 500m–1km, lọc theo xã/phường và loại đất.</span>
+    </a>
+    <a class="card" href="LandDetail.html">
+      <span class="tag land">Thuê đất · Bấm thử được</span>
+      <h2 style="font-size:20px">05 · Chi tiết thửa đất</h2>
+      <span style="color:#4A5B6A;line-height:1.6">Quy đổi m²/ha/sào, Sổ đỏ đã che, đặt lịch xem để mở khóa tọa độ.</span>
+    </a>
+    <a class="card" href="MobileBid.html">
+      <span class="tag mobile">Mobile · Bấm thử được</span>
+      <h2 style="font-size:20px">06 · Đặt giá trên điện thoại</h2>
+      <span style="color:#4A5B6A;line-height:1.6">Nút lớn, thao tác một chạm cho người dùng ngoài vườn.</span>
+    </a>
+    <a class="card" href="MobileWallet.html">
+      <span class="tag mobile">Mobile</span>
+      <h2 style="font-size:20px">07 · Ví Escrow &amp; nạp cọc VietQR</h2>
+      <span style="color:#4A5B6A;line-height:1.6">Số dư khả dụng, tiền đang phong tỏa, mã QR nạp cọc theo phiên.</span>
+    </a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HDAC Mobile – Đặt giá</title>
+<link rel="icon" href="assets/logo-mark.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1767A8}a:hover{color:#0E3B73}
+</style>
+<script src="dc-runtime.js"></script>
+</head>
+<body style="padding-bottom:72px;margin:0">
+<div style="min-height:100vh;display:flex;justify-content:center;align-items:center;padding:24px 0;background:#E3ECE6"><div id="dc-root"></div></div>
+<template id="dc-template">
+
+<div style="width:390px;height:844px;box-sizing:border-box;font-family:'Be Vietnam Pro',sans-serif;background:#F5F9F6;color:#1B2B3A;display:flex;flex-direction:column;overflow:hidden">
+<div style="position:relative;height:230px;background:linear-gradient(135deg,#1F5E3A,#0E3B73);flex:none">
+<a href="Auctions.html" aria-label="Quay lại" style="position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:12px;background:rgba(0,0,0,.3);color:#FFFFFF;display:flex;align-items:center;justify-content:center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>
+<span style="position:absolute;top:24px;right:16px;padding:5px 10px;border-radius:999px;background:#C0392B;color:#FFFFFF;font-weight:700;font-size:13px">● LIVE · 142 xem</span>
+<p style="position:absolute;left:16px;bottom:14px;margin:0;color:#FFFFFF;font-size:13px">[Livestream tại vườn]</p>
+</div>
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0">
+<div>
+<h1 style="margin:0;font-size:19px;color:#0E3B73;line-height:1.3">Dưa hấu Hắc Mỹ Nhân – Loại 1</h1>
+<p style="margin:4px 0 0;font-size:14px;color:#4A5B6A">HTX Hồng Đức · 12 tấn · VietGAP · FCA</p>
+</div>
+<div style="display:flex;gap:10px">
+<div style="flex:1;background:#0E3B73;color:#FFFFFF;border-radius:16px;padding:12px 14px">
+<div style="font-size:12px;color:#C8D7EA">Còn lại</div>
+<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:30px;color:{{timerColor}}">{{clock}}</div>
+</div>
+<div style="flex:1;background:#FFFFFF;border:1px solid #DCE7E0;border-radius:16px;padding:12px 14px">
+<div style="font-size:12px;color:#4A5B6A">Giá cao nhất</div>
+<div style="font-family:Montserrat,sans-serif;font-weight:800;font-size:24px;color:#1F7A45">{{priceTxt}}</div>
+<div style="font-size:12px;color:{{statusColor}};font-weight:700">{{status}}</div>
+</div>
+</div>
+<sc-if value="{{soft}}" hint-placeholder-val="{{ false }}">
+<p style="margin:0;padding:10px 12px;border-radius:12px;background:#F6D58E;color:#5A3A00;font-size:13px;font-weight:600">Lệnh trong 60 giây cuối → phiên tự gia hạn +2 phút</p>
+</sc-if>
+<div style="background:#FFFFFF;border:1px solid #DCE7E0;border-radius:16px;padding:12px;flex:1;min-height:0;overflow:hidden">
+<div style="font-size:13px;font-weight:700;color:#0E3B73;margin-bottom:8px">Lệnh gần nhất</div>
+<sc-for list="{{log}}" as="b" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #EEF3F0;font-size:14px"><span>{{b.who}}</span><strong style="color:#0E3B73">{{b.p}}</strong></div>
+</sc-for>
+</div>
+</div>
+<div style="padding:12px 16px 20px;background:#FFFFFF;border-top:1px solid #DCE7E0;display:flex;flex-direction:column;gap:10px;flex:none">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<button type="button" onClick="{{bid1}}" style="height:48px;border-radius:12px;border:1.5px solid #1F7A45;background:#FFFFFF;color:#1F7A45;font:inherit;font-weight:700;font-size:16px">+200đ</button>
+<button type="button" onClick="{{bid2}}" style="height:48px;border-radius:12px;border:1.5px solid #1F7A45;background:#FFFFFF;color:#1F7A45;font:inherit;font-weight:700;font-size:16px">+400đ</button>
+<button type="button" onClick="{{bid5}}" style="height:48px;border-radius:12px;border:1.5px solid #1F7A45;background:#FFFFFF;color:#1F7A45;font:inherit;font-weight:700;font-size:16px">+1.000đ</button>
+</div>
+<button type="button" onClick="{{bid1}}" style="height:60px;border-radius:16px;border:0;background:#1F7A45;color:#FFFFFF;font:inherit;font-weight:800;font-size:19px">Đặt giá {{nextTxt}}/kg</button>
+<a href="MobileWallet.html" style="text-align:center;font-size:14px;font-weight:600">Cọc: 10.440.000đ đã khóa · Xem ví</a>
+</div>
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { price: 8700, left: 58, me: false, log: [
+{ who: 'Thương lái ***Tâm', p: 8700 }, { who: 'Siêu thị ***Mart', p: 8500 }, { who: 'Thương lái ***Tâm', p: 8300 }, { who: 'Nhà máy ***Fruit', p: 8100 }
+] }; }
+componentDidMount() { this.t = setInterval(() => this.setState((s) => ({ left: s.left > 0 ? s.left - 1 : 0 })), 1000); }
+componentWillUnmount() { clearInterval(this.t); }
+bid(step) { this.setState((s) => { const price = s.price + step; return { price, me: true, left: s.left <= 60 ? s.left + 120 : s.left, log: [{ who: 'Bạn', p: price }].concat(s.log).slice(0, 4) }; }); }
+renderVals() {
+const s = this.state, f = (n) => n.toLocaleString('vi-VN') + 'đ';
+return {
+clock: String(Math.floor(s.left / 60)).padStart(2, '0') + ':' + String(s.left % 60).padStart(2, '0'),
+timerColor: s.left <= 60 ? '#F6C453' : '#FFFFFF', soft: s.left <= 60,
+priceTxt: f(s.price), nextTxt: f(s.price + 200),
+status: s.me ? 'Bạn đang dẫn đầu' : 'Bạn xếp thứ 2', statusColor: s.me ? '#1F7A45' : '#9A4E00',
+bid1: () => this.bid(200), bid2: () => this.bid(400), bid5: () => this.bid(1000),
+log: s.log.map((b) => ({ who: b.who, p: f(b.p) }))
+};
+}
+}
+</script>
+<a href="index.html" style="position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#0E3B73;color:#fff;font:600 14px 'Be Vietnam Pro',sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(14,59,115,.3)">&#8592; Tất cả màn hình · Bản demo</a>
+</body>
+</html>
